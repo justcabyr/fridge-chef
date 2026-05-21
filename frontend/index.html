@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fridge Chef — Cook With What You Have</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Decorative Background Layer -->
+  <div class="bg-layer">
+    <div class="bokeh bokeh-1"></div>
+    <div class="bokeh bokeh-2"></div>
+    <div class="bokeh bokeh-3"></div>
+    <div class="sunray sunray-1"></div>
+    <div class="sunray sunray-2"></div>
+  </div>
+
+  <main class="container">
+    <!-- Header -->
+    <header class="app-header" id="app-header">
+      <h1 class="app-title">Fridge Chef</h1>
+      <p class="app-subtitle">Cook with exactly what you have.</p>
+    </header>
+
+    <!-- State 1: Input Form -->
+    <section class="card glass" id="input-section">
+      <div class="form-group">
+        <label for="ingredients-input" class="field-label">What's in your fridge?</label>
+        <textarea 
+          id="ingredients-input" 
+          placeholder="e.g., leftover chicken, broccoli, a lime, garlic..."
+          maxlength="1000"
+          aria-label="What's in your fridge?"
+        ></textarea>
+        <div class="textarea-footer">
+          <span class="error-msg" id="validation-error"></span>
+          <span class="char-count" id="char-counter">0/1000</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">Choose your chef</label>
+        <div class="chef-selector" role="radiogroup" aria-label="Select chef persona">
+          <!-- Nonna Card -->
+          <div class="chef-card active" data-persona="nonna" role="radio" aria-checked="true" tabindex="0" id="chef-nonna">
+            <div class="chef-icon red-accent">👵</div>
+            <div class="chef-info">
+              <span class="chef-name">Nonna</span>
+              <span class="chef-desc">Comfort & Love</span>
+            </div>
+          </div>
+
+          <!-- Jacques Card -->
+          <div class="chef-card" data-persona="jacques" role="radio" aria-checked="false" tabindex="0" id="chef-jacques">
+            <div class="chef-icon copper-accent">👨‍🍳</div>
+            <div class="chef-info">
+              <span class="chef-name">Chef Jacques</span>
+              <span class="chef-desc">Technique & Style</span>
+            </div>
+          </div>
+
+          <!-- Ben Card -->
+          <div class="chef-card" data-persona="ben" role="radio" aria-checked="false" tabindex="0" id="chef-ben">
+            <div class="chef-icon sage-accent">📊</div>
+            <div class="chef-info">
+              <span class="chef-name">Budget Ben</span>
+              <span class="chef-desc">Zero Waste</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="generate-btn" class="btn btn-submit">Let's Cook, Dear!</button>
+    </section>
+
+    <!-- State 2: Loading State -->
+    <section class="loading-container hidden" id="loading-section">
+      <!-- Simmering Pot SVG Animation -->
+      <div class="pot-wrapper">
+        <svg class="cooking-pot" viewBox="0 0 100 100" width="120" height="120" aria-label="Simmering pot animation">
+          <!-- Steam -->
+          <path class="steam steam-1" d="M 35 25 C 33 15, 37 10, 35 5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+          <path class="steam steam-2" d="M 50 25 C 48 15, 52 10, 50 5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+          <path class="steam steam-3" d="M 65 25 C 63 15, 67 10, 65 5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Pot Lid -->
+          <rect x="42" y="27" width="16" height="5" rx="2" fill="#E8E8E8" stroke="#4A4A4A" stroke-width="2" />
+          <path d="M 25 32 L 75 32 C 75 32, 70 29, 50 29 C 30 29, 25 32, 25 32" fill="#C4C4C4" stroke="#4A4A4A" stroke-width="2" />
+          <!-- Pot Body -->
+          <path d="M 25 35 L 75 35 L 72 70 C 72 75, 68 79, 63 79 L 37 79 C 32 79, 28 75, 28 70 Z" fill="#D3524B" id="pot-body-fill" stroke="#4A4A4A" stroke-width="3" />
+          <!-- Pot Handles -->
+          <path d="M 25 45 L 18 45 C 15 45, 15 53, 18 53 L 25 53" fill="none" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M 75 45 L 82 45 C 85 45, 85 53, 82 53 L 75 53" fill="none" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Bubbles -->
+          <circle class="bubble bubble-1" cx="38" cy="45" r="3" fill="none" stroke="#fff" stroke-width="1.5" />
+          <circle class="bubble bubble-2" cx="62" cy="50" r="2.5" fill="none" stroke="#fff" stroke-width="1.5" />
+          <circle class="bubble bubble-3" cx="48" cy="62" r="3.5" fill="none" stroke="#fff" stroke-width="1.5" />
+        </svg>
+      </div>
+      <p class="loading-status" id="loading-status-text">Preheating the oven...</p>
+    </section>
+
+    <!-- State 3: Output Card -->
+    <section class="card glass recipe-card hidden" id="recipe-section">
+      <!-- Layout Container -->
+      <div class="recipe-layout">
+        <!-- Image Column -->
+        <div class="recipe-image-col">
+          <div class="recipe-img-container">
+            <img id="recipe-image" src="" alt="Tasty cooked recipe photo">
+          </div>
+        </div>
+
+        <!-- Recipe Content Column -->
+        <div class="recipe-content-col">
+          <div class="recipe-header">
+            <span class="chef-avatar-badge" id="recipe-chef-avatar">👵</span>
+            <h2 class="recipe-title" id="recipe-title">Nonna's Secret Spinach Scramble</h2>
+          </div>
+
+          <p class="recipe-intro" id="recipe-intro">"Oh darling, let me tell you..."</p>
+
+          <div class="recipe-ingredients">
+            <div class="ingredient-section">
+              <h3>What you have:</h3>
+              <ul id="ingredients-have-list" class="checklist">
+                <!-- Javascript populated -->
+              </ul>
+            </div>
+            <div class="ingredient-section">
+              <h3>Pantry staples assumed:</h3>
+              <ul id="ingredients-staples-list" class="checklist">
+                <!-- Javascript populated -->
+              </ul>
+            </div>
+          </div>
+
+          <div class="recipe-steps">
+            <h3>Instructions:</h3>
+            <ol id="instructions-list">
+              <!-- Javascript populated -->
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons at bottom of card -->
+      <div class="recipe-footer-actions">
+        <button class="btn btn-secondary" id="print-btn">
+          <span class="btn-icon">🖨️</span> Save as PDF / Print
+        </button>
+        <button class="btn btn-primary" id="start-over-btn">
+          Start Over
+        </button>
+      </div>
+    </section>
+  </main>
+  
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>

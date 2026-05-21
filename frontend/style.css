@@ -1,0 +1,703 @@
+/* ========================================
+   Fridge Chef — Complete Stylesheet
+   ======================================== */
+
+:root {
+  /* Common Design Tokens */
+  --bg-cream: #FAF6F0;
+  --text-charcoal: #2A2725;
+  --text-secondary: #5C5450;
+  --text-muted: #8E847E;
+  
+  /* Glassmorphism Variables */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-shadow: rgba(42, 39, 37, 0.06);
+
+  /* Chef Accents (Default: Nonna) */
+  --chef-accent: #D3524B; /* Tomato Red */
+  --chef-accent-light: rgba(211, 82, 75, 0.1);
+  --chef-accent-hover: #b8433d;
+  
+  /* Typography */
+  --font-display: 'Lora', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Transitions */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Chef Theme Accent Swaps */
+body.theme-nonna {
+  --chef-accent: #D3524B;
+  --chef-accent-light: rgba(211, 82, 75, 0.1);
+  --chef-accent-hover: #b8433d;
+}
+
+body.theme-jacques {
+  --chef-accent: #C47A46; /* Polished Copper */
+  --chef-accent-light: rgba(196, 122, 70, 0.1);
+  --chef-accent-hover: #a86536;
+}
+
+body.theme-ben {
+  --chef-accent: #6E856C; /* Sage Green */
+  --chef-accent-light: rgba(110, 133, 108, 0.1);
+  --chef-accent-hover: #576b55;
+}
+
+/* ========================================
+   1. RESET & BASE STYLES
+   ======================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-charcoal);
+  background-color: var(--bg-cream);
+  background-image: linear-gradient(160deg, #FAF6F0 0%, #F5EDE0 40%, #EDF4FA 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* Decorative Background Layer */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.6;
+}
+
+.bokeh-1 {
+  width: 350px;
+  height: 350px;
+  background: rgba(211, 82, 75, 0.15); /* Light red tint */
+  top: -50px;
+  right: -50px;
+}
+
+.bokeh-2 {
+  width: 400px;
+  height: 400px;
+  background: rgba(196, 122, 70, 0.12); /* Light copper tint */
+  bottom: -100px;
+  left: -100px;
+}
+
+.bokeh-3 {
+  width: 300px;
+  height: 300px;
+  background: rgba(110, 133, 108, 0.1); /* Light sage tint */
+  top: 40%;
+  left: 15%;
+}
+
+.sunray {
+  position: absolute;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, rgba(240, 200, 160, 0.15), transparent);
+  transform-origin: top center;
+  transform: rotate(-15deg);
+}
+
+.sunray-1 { height: 80vh; left: 25%; top: -10%; }
+.sunray-2 { height: 60vh; left: 60%; top: -5%; }
+
+/* ========================================
+   2. LAYOUT & MAIN CONTAINER
+   ======================================== */
+.container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.app-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 600;
+  color: var(--text-charcoal);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.app-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* ========================================
+   3. GLASSMOPHIC CARDS
+   ======================================== */
+.card {
+  width: 100%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  animation: slide-up-fade 0.5s var(--ease-smooth) both;
+}
+
+.card:hover {
+  box-shadow: 0 12px 40px rgba(42, 39, 37, 0.08);
+}
+
+/* ========================================
+   4. FORM INGREDIENTS INPUT
+   ======================================== */
+.form-group {
+  width: 100%;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  color: var(--text-charcoal);
+  line-height: 1.6;
+  resize: vertical;
+  transition: all 0.3s var(--ease-smooth);
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--chef-accent);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 4px var(--chef-accent-light);
+}
+
+textarea::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+  opacity: 0.75;
+}
+
+.textarea-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.error-msg {
+  color: #c94a40;
+  font-weight: 500;
+}
+
+/* ========================================
+   5. CHEF SELECTOR ROW
+   ======================================== */
+.chef-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+.chef-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  padding: 16px 8px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.35s var(--ease-spring);
+  position: relative;
+}
+
+.chef-card:hover {
+  background: rgba(255, 255, 255, 0.55);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.chef-card:focus-visible {
+  outline: 2px solid var(--chef-accent);
+  outline-offset: 2px;
+}
+
+.chef-card.active {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--chef-accent);
+  box-shadow: 0 4px 16px var(--chef-accent-light), 0 0 0 4px var(--chef-accent-light);
+  transform: scale(1.02);
+}
+
+.chef-icon {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #FAF6F0;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.chef-card:hover .chef-icon {
+  transform: scale(1.1);
+}
+
+.chef-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chef-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-charcoal);
+}
+
+.chef-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Accent Ring Helpers for Chefs */
+.chef-card[data-persona="nonna"].active .chef-icon {
+  box-shadow: 0 0 0 3px rgba(211, 82, 75, 0.2);
+}
+.chef-card[data-persona="jacques"].active .chef-icon {
+  box-shadow: 0 0 0 3px rgba(196, 122, 70, 0.2);
+}
+.chef-card[data-persona="ben"].active .chef-icon {
+  box-shadow: 0 0 0 3px rgba(110, 133, 108, 0.2);
+}
+
+/* ========================================
+   6. ACTIONS & BUTTONS
+   ======================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+}
+
+.btn-submit {
+  width: 100%;
+  background: var(--chef-accent);
+  color: white;
+  margin-top: 12px;
+  box-shadow: 0 4px 16px var(--chef-accent-light);
+}
+
+.btn-submit:hover:not(:disabled) {
+  background: var(--chef-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px var(--chef-accent-light);
+}
+
+.btn-submit:active {
+  transform: scale(0.98);
+}
+
+.btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--text-charcoal);
+  border-color: rgba(255, 255, 255, 1);
+}
+
+/* ========================================
+   7. LOADING SCREEN
+   ======================================= */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 48px 24px;
+}
+
+.pot-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+/* Cooking Pot SVG Animations */
+.steam {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 40;
+  animation: float-steam 2.2s linear infinite;
+  opacity: 0;
+}
+
+.steam-1 { animation-delay: 0s; }
+.steam-2 { animation-delay: 0.7s; }
+.steam-3 { animation-delay: 1.4s; }
+
+.bubble {
+  opacity: 0;
+  animation: boil-bubble 1.8s var(--ease-smooth) infinite;
+}
+
+.bubble-1 { animation-delay: 0.2s; }
+.bubble-2 { animation-delay: 0.8s; }
+.bubble-3 { animation-delay: 1.3s; }
+
+.cooking-pot {
+  animation: rock-pot 1.2s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+
+.loading-status {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  text-align: center;
+  min-height: 28px;
+  animation: pulse-text 1.5s ease-in-out infinite alternate;
+}
+
+/* ========================================
+   8. OUTPUT RECIPE CARD
+   ======================================== */
+.recipe-card {
+  padding: 40px;
+  max-width: 100%;
+}
+
+.recipe-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Column structure on wider viewports */
+@media (min-width: 600px) {
+  .recipe-layout {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 32px;
+  }
+}
+
+.recipe-image-col {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.recipe-img-container {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(42, 39, 37, 0.08);
+  border: 4px solid white;
+}
+
+.recipe-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recipe-content-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.recipe-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chef-avatar-badge {
+  font-size: 1.8rem;
+  background: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.recipe-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 4.5vw, 1.75rem);
+  font-weight: 600;
+  color: var(--text-charcoal);
+  line-height: 1.3;
+}
+
+.recipe-intro {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  border-left: 3px solid var(--chef-accent);
+  padding-left: 12px;
+  margin: 4px 0;
+}
+
+.recipe-ingredients {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ingredient-section h3 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 0.92rem;
+  color: var(--text-charcoal);
+}
+
+.checklist li::before {
+  content: '✓';
+  position: absolute;
+  left: 4px;
+  color: var(--chef-accent);
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.recipe-steps h3 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+#instructions-list {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#instructions-list li {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-charcoal);
+  padding-left: 4px;
+}
+
+#instructions-list li::marker {
+  color: var(--chef-accent);
+  font-weight: 600;
+}
+
+.recipe-footer-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 32px;
+  border-top: 1px dashed rgba(42, 39, 37, 0.15);
+  padding-top: 24px;
+  flex-wrap: wrap;
+}
+
+.recipe-footer-actions .btn {
+  flex: 1;
+}
+
+@media (min-width: 500px) {
+  .recipe-footer-actions .btn {
+    flex: initial;
+    min-width: 140px;
+  }
+}
+
+/* ========================================
+   9. ANIMATIONS & TRANSITIONS
+   ======================================== */
+.hidden {
+  display: none !important;
+}
+
+@keyframes slide-up-fade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-steam {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 40;
+    transform: translateY(0) scaleX(1);
+  }
+  15% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+    transform: translateY(-15px) scaleX(1.3);
+  }
+}
+
+@keyframes boil-bubble {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes rock-pot {
+  0% { transform: rotate(-1.5deg); }
+  100% { transform: rotate(1.5deg); }
+}
+
+@keyframes pulse-text {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
+/* ========================================
+   10. PRINT MEDIA OVERRIDES
+   ======================================== */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .bg-layer, .btn, .error-msg, .textarea-footer, #input-section, #loading-section {
+    display: none !important;
+  }
+  .card {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  .recipe-layout {
+    display: block !important;
+  }
+  .recipe-img-container {
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 250px !important;
+    margin-bottom: 20px !important;
+  }
+  .recipe-footer-actions {
+    display: none !important;
+  }
+}
